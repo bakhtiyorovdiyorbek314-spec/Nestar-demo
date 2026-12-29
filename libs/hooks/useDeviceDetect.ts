@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 
-type Device = "desktop" | "mobile";
-
-const MOBILE_REGEX =
-  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
-
-const useDeviceDetect = (): Device => {
-  // The server has no navigator, so the first render is always "desktop"
-  const [device, setDevice] = useState<Device>("desktop");
+const useDeviceDetect = (): string => {
+  const [device, setDevice] = useState<string>("desktop");
 
   useEffect(() => {
-    setDevice(MOBILE_REGEX.test(navigator.userAgent) ? "mobile" : "desktop");
-  }, []);
+    const userAgent = navigator.userAgent;
+    const isMobile =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        userAgent
+      );
+    setDevice(isMobile ? "mobile" : "desktop");
+  }, [device]);
 
   return device;
 };
