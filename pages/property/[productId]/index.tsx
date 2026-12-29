@@ -1,9 +1,11 @@
+import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
+import { NextPage } from "next";
 import { useRouter } from "next/router";
 
-const PropertyDetail = () => {
+const PropertyDetail: NextPage = () => {
   const router = useRouter();
   const { productId } = router.query;
   return <div>PROPERTY DETAIL {productId}</div>;
 };
 
-export default PropertyDetail;
+export default withLayoutBasic(PropertyDetail);
